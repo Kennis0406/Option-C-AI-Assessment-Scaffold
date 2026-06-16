@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Tool-Builder & Reflection Co-Pilot (Option C)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 font-sans min-h-screen selection:bg-emerald-500 selection:text-white">
+
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                    <i class="fa-solid fa-wand-magic-sparkles text-slate-900 font-extrabold text-xl animate-pulse"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold tracking-wider text-emerald-400 uppercase font-mono">Stage 2 Workplace Practices</span>
+                    <h1 class="text-lg font-extrabold tracking-tight text-white">Option C: Gemini Tool-Builder Hub</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hidden md:inline px-3 py-1 rounded bg-slate-950 border border-slate-850 text-xs font-mono text-slate-400">Target: Part A (Build) + Part B (Reflection)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Welcome Banner -->
+        <section class="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-6 md:p-8 shadow-2xl">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-emerald-500/10 to-cyan-400/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 space-y-4">
+                <span class="px-3 py-1 text-xs font-semibold tracking-wide rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 uppercase font-mono">Project-Based SACE Assessment</span>
+                <h2 class="text-3xl font-black text-white tracking-tight">AI Tool Co-Creator Workspace</h2>
+                <p class="text-slate-400 leading-relaxed text-sm md:text-base max-w-4xl">
+                    Welcome! Instead of just writing about artificial intelligence, you are going to use it. You will co-create a functional, digital tool that reduces administrative tasks or handles clunky spreadsheets inside your chosen industry. This workspace is your interactive guide to prompt Google Gemini, refine your custom program, and write your high-scoring SACE reflection.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2 text-xs font-mono text-slate-400">
+                    <div class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> Part A: Active Digital Tool</div>
+                    <div class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> Part B: 500-600 Word Reflection</div>
+                    <div class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> Platform: Google Gemini (Free / Canvas Mode)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Navigation Tabs -->
+        <div class="flex justify-center border-b border-slate-800">
+            <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-850 gap-1.5 mb-2">
+                <button onclick="switchTab('tab-part-a')" id="btn-part-a" class="px-5 py-2.5 text-xs sm:text-sm font-bold font-mono tracking-wider uppercase rounded-lg transition-all duration-250 bg-emerald-600 text-white shadow-md shadow-emerald-600/10">
+                    <i class="fa-solid fa-laptop-code mr-1.5"></i> Part A: Co-Creating Your Tool
+                </button>
+                <button onclick="switchTab('tab-part-b')" id="btn-part-b" class="px-5 py-2.5 text-xs sm:text-sm font-bold font-mono tracking-wider uppercase rounded-lg transition-all duration-250 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-book-open mr-1.5"></i> Part B: SACE Critical Reflection
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             TAB CONTENT: PART A (TOOL CO-CREATION)
+             ========================================== -->
+        <div id="content-part-a" class="space-y-8 transition-all duration-300">
+            
+            <!-- Step 1: Ideation Engine -->
+            <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-6">
+                <div class="border-b border-slate-800 pb-4">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-mono text-sm">1</span>
+                        Identify the Tool: What Will You Construct?
+                    </h3>
+                    <p class="text-slate-400 text-xs mt-1">Select your preferred industry below to discover realistic digital tools you can build with Gemini to save time and reduce boring paperwork.</p>
+                </div>
+
+                <!-- Industry Selector Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                    <button onclick="selectIdeation('fitness')" id="btn-idea-fitness" class="p-3 text-xs font-bold font-mono rounded-lg border text-center transition-all bg-emerald-950/20 border-emerald-500/50 text-emerald-300">
+                        <i class="fa-solid fa-dumbbell block text-lg mb-1"></i> Fitness &amp; Coaching
+                    </button>
+                    <button onclick="selectIdeation('trades')" id="btn-idea-trades" class="p-3 text-xs font-bold font-mono rounded-lg border text-center transition-all border-slate-800 text-slate-400 hover:border-slate-700 hover:text-white">
+                        <i class="fa-solid fa-hammer block text-lg mb-1"></i> Trades &amp; Construction
+                    </button>
+                    <button onclick="selectIdeation('hospitality')" id="btn-idea-hospitality" class="p-3 text-xs font-bold font-mono rounded-lg border text-center transition-all border-slate-800 text-slate-400 hover:border-slate-700 hover:text-white">
+                        <i class="fa-solid fa-mug-hot block text-lg mb-1"></i> Hospitality &amp; Cafes
+                    </button>
+                    <button onclick="selectIdeation('creative')" id="btn-idea-creative" class="p-3 text-xs font-bold font-mono rounded-lg border text-center transition-all border-slate-800 text-slate-400 hover:border-slate-700 hover:text-white">
+                        <i class="fa-solid fa-palette block text-lg mb-1"></i> Creative Industries
+                    </button>
+                    <button onclick="selectIdeation('office')" id="btn-idea-office" class="p-3 text-xs font-bold font-mono rounded-lg border text-center transition-all border-slate-800 text-slate-400 hover:border-slate-700 hover:text-white">
+                        <i class="fa-solid fa-briefcase block text-lg mb-1"></i> Admin &amp; Business
+                    </button>
+                </div>
+
+                <!-- Displayed Industry Ideas -->
+                <div id="ideas-display-box" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Dynamic content generated by JavaScript, showing Fitness first -->
+                </div>
+            </section>
+
+            <!-- Step 2: Interactive Prompt Builder -->
+            <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-6">
+                <div class="border-b border-slate-800 pb-4">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-mono text-sm">2</span>
+                        Constructing Your Prompt: Interactive Prompt Builder
+                    </h3>
+                    <p class="text-slate-400 text-xs mt-1">Ready to start? Fill out the details below to generate a highly customized "system prompt". Copy and paste this directly into Gemini to build your tool in one go.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Inputs Form -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">1. What is your chosen Industry?</label>
+                            <input type="text" id="input-prompt-industry" value="Personal Training & Fitness Coaching" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 font-sans">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">2. What digital tool do you want to construct?</label>
+                            <input type="text" id="input-prompt-tool" value="An interactive HTML client macro calculator and training pathway page" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 font-sans">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">3. What clunky administrative task does this tool automate?</label>
+                            <input type="text" id="input-prompt-bottleneck" value="Manually calculating caloric targets, macronutrient splits, and writing weekly meal plans for clients on clipboards" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 font-sans">
+                        </div>
+                        <button onclick="generateCustomPrompt()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs font-mono uppercase tracking-wider shadow-lg shadow-emerald-600/10 transition-all">
+                            <i class="fa-solid fa-arrows-rotate mr-1"></i> Update Custom Prompt Below
+                        </button>
+                    </div>
+
+                    <!-- Output Prompt Box -->
+                    <div class="bg-slate-950 border border-slate-850 rounded-xl p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[10px] font-mono uppercase text-emerald-400 tracking-widest font-bold">Generated Gemini Prompt</span>
+                                <span class="text-[10px] font-mono text-slate-500">Perfect for Gemini Free Workspace</span>
+                            </div>
+                            <div class="relative bg-[#0d1321] rounded-lg p-4 border border-slate-800 max-h-[220px] overflow-y-auto">
+                                <pre id="prompt-output-text" class="text-xs text-slate-300 font-mono whitespace-pre-wrap leading-relaxed">
+Please act as an expert coding assistant. I am a student in a Year 12 SACE Workplace Practices class. For my assessment portfolio, I need to co-create a functional, highly visual digital tool to solve a real task bottleneck in my chosen field.
+
+Industry Context: Personal Training & Fitness Coaching
+Tool to Construct: An interactive HTML client macro calculator and training pathway page
+The administrative bottleneck being solved: Manually calculating caloric targets, macronutrient splits, and writing weekly meal plans for clients on clipboards
+
+Please generate a single, complete, fully-coded, self-contained HTML file. Include all styling using standard CSS (either in a style tag or with Tailwind CSS CDN calls) and interactive features using clean JavaScript so it is immediately playable in a web browser. Ensure the tool is responsive, beautiful, has a professional dark theme, and features visual elements representing this industry. Avoid any placeholder logic; all features must work.
+                                </pre>
+                            </div>
+                        </div>
+                        <button onclick="copyGeneratedPrompt()" class="w-full py-2.5 bg-slate-900 border border-slate-800 hover:bg-slate-800 hover:border-slate-700 text-emerald-400 hover:text-emerald-300 font-mono font-bold text-xs rounded-lg transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-copy"></i> Copy System Prompt to Clipboard
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Google Gemini Canvas Process Walkthrough -->
+            <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-6">
+                <div class="border-b border-slate-800 pb-4">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="h-6 w-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-mono text-sm">3</span>
+                        Gemini &amp; Canvas: Step-by-Step Construction Guide
+                    </h3>
+                    <p class="text-slate-400 text-xs mt-1">How do you actually use Google Gemini to get a working program? Here is your exact classroom process.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-xs leading-relaxed">
+                    <!-- Step A -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-2">
+                        <span class="text-emerald-400 font-mono font-bold">A. Fire Up Gemini</span>
+                        <h4 class="text-slate-200 font-bold uppercase tracking-wide">Enter the prompt</h4>
+                        <p class="text-slate-400">Head to Google Gemini (free version). Paste your copied prompt directly into the message box. This triggers Gemini to act as a programmer and automatically starts generating your tool in a special pop-up panel.</p>
+                    </div>
+
+                    <!-- Step B -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-2">
+                        <span class="text-emerald-400 font-mono font-bold">B. Use the Workspace</span>
+                        <h4 class="text-slate-200 font-bold uppercase tracking-wide">The Interactive Panel</h4>
+                        <p class="text-slate-400">If your tool opens up inside a side-by-side editing pane (Canvas), you can see the code on the right and chat on the left. In this interactive panel, you can click sections of the code directly to edit them.</p>
+                    </div>
+
+                    <!-- Step C -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-2">
+                        <span class="text-emerald-400 font-mono font-bold">C. Run Iteration Prompts</span>
+                        <h4 class="text-slate-200 font-bold uppercase tracking-wide">Refining Your Design</h4>
+                        <p class="text-slate-400">Never stop at the first draft! Give Gemini feedback to make it your own. Try prompting: <em>"This is great, but can you change the theme to neon red and add a section where clients can log their rest times as well?"</em></p>
+                    </div>
+
+                    <!-- Step D -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-2">
+                        <span class="text-emerald-400 font-mono font-bold">D. Save and Test</span>
+                        <h4 class="text-slate-200 font-bold uppercase tracking-wide">Bring it to Life</h4>
+                        <p class="text-slate-400">Once you are happy, copy the complete code from Gemini. Paste it into a text file, save it as <strong>mytool.html</strong>, and double-click it. It will instantly run as a live, functional webpage in your browser!</p>
+                    </div>
+                </div>
+
+                <!-- Pro Tips Box -->
+                <div class="bg-[#0f172a] p-4 rounded-xl border border-emerald-900/30 flex items-start gap-3 text-xs text-slate-300">
+                    <i class="fa-solid fa-circle-info text-emerald-400 text-lg mt-0.5"></i>
+                    <div>
+                        <span class="font-bold text-white block mb-1">Co-Pilot Prompts for Better Output</span>
+                        <p class="text-slate-400 leading-relaxed">
+                            When working with Gemini, treat it like an assistant. If a calculation is wrong, don't restart. Tell it: <em>"The calorie math seems to double-count active fat percentages. Can you debug that specific formula?"</em> If it produces an unfinished code block with "..." placeholders, ask: <em>"Please write the entire file from top to bottom. Do not omit any elements."</em>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==========================================
+             TAB CONTENT: PART B (CRITICAL REFLECTION)
+             ========================================== -->
+        <div id="content-part-b" class="hidden space-y-8 transition-all duration-300">
+            
+            <!-- Quick Spec Overview -->
+            <section class="bg-gradient-to-r from-slate-900 to-emerald-950/20 p-6 rounded-xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-2">
+                        <span class="h-2 w-2 bg-emerald-500 rounded-full animate-pulse"></span> SACE Evaluation Mapping
+                    </span>
+                    <h4 class="text-xl font-bold text-white tracking-tight">Part B: The Reflective Paper Blueprint</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-2xl">
+                        Your hands-on coding and prompt refinement process is your primary research dataset. Write a highly structured, 500-600 word reflection split across three targeted paragraphs.
+                    </p>
+                </div>
+                <div class="bg-slate-950/60 px-5 py-3 rounded-lg border border-slate-800 text-center md:text-right min-w-[200px]">
+                    <span class="block text-[10px] text-slate-500 font-mono font-bold uppercase tracking-widest">SACE Word Limits</span>
+                    <span class="text-2xl font-black text-emerald-400 font-mono">500 - 600 Words</span>
+                    <span class="block text-[10px] text-slate-400">excluding code files</span>
+                </div>
+            </section>
+
+            <!-- Standards Scaffold Grid -->
+            <div class="space-y-6">
+                
+                <!-- PARAGRAPH 1: KU2 Scaffold -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 md:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-slate-800/80 pb-3">
+                        <span class="text-sm font-bold text-emerald-400 uppercase font-mono tracking-tight flex items-center gap-2">
+                            Paragraph 1: Industry Bottleneck &amp; Business Adoption (KU2)
+                        </span>
+                        <span class="text-xs text-slate-500 font-mono">Word Target: ~150 words</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Left Side: Instructions -->
+                        <div class="md:col-span-2 space-y-3 text-xs leading-relaxed">
+                            <span class="font-bold text-slate-300 block uppercase font-mono tracking-wide text-[10px]">What to explain (KU2)</span>
+                            <p class="text-slate-400">
+                                Set the stage for your project. Define the industry sector you focused on. Describe the specific, boring manual task (the bottleneck) that your tool automates. Explain the core reasons why modern business owners in your field choose to adopt automated digital software (e.g., speed, avoiding calculations, allowing staff to spend less time on desks and more on clients).
+                            </p>
+                            <div class="bg-slate-950 p-3 rounded-lg border border-slate-850">
+                                <span class="font-bold text-white block mb-1">Drafting Questions to Answer:</span>
+                                <ul class="list-disc list-inside space-y-1 text-slate-500">
+                                    <li>What manual task wastes hours of time for professionals in your chosen sector?</li>
+                                    <li>Why is speed, accuracy, or real-time digital access an operational priority for businesses?</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Starters -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-3 text-xs">
+                            <span class="font-bold text-slate-400 block uppercase font-mono tracking-wide text-[10px]"><i class="fa-solid fa-arrow-pointer text-emerald-400"></i> Sentence Starters</span>
+                            <div class="space-y-2 text-indigo-300 italic font-mono leading-relaxed">
+                                <p class="border-b border-slate-900 pb-2">"In the [Industry] sector, a critical task bottleneck is [Task], which heavily drains daily productivity because..."</p>
+                                <p class="pb-1">"Businesses are actively adopting automated solutions like [Tool] to address this issue, driven by operational needs for..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PARAGRAPH 2: IA1 Scaffold -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 md:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-slate-800/80 pb-3">
+                        <span class="text-sm font-bold text-emerald-400 uppercase font-mono tracking-tight flex items-center gap-2">
+                            Paragraph 2: Your AI Skill Growth &amp; Shifted Practices (IA1)
+                        </span>
+                        <span class="text-xs text-slate-500 font-mono">Word Target: ~200 words</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Left Side: Instructions -->
+                        <div class="md:col-span-2 space-y-3 text-xs leading-relaxed">
+                            <span class="font-bold text-slate-300 block uppercase font-mono tracking-wide text-[10px]">What to analyze (IA1)</span>
+                            <p class="text-slate-400">
+                                This is your primary data! Reflect on your own experience using Gemini to build this tool. Analyze the real-world skills you developed (such as learning how to write clear, step-by-step instructions for the AI, finding and fixing simple layout mistakes, and testing and adjusting your prompts). Explain how developing these AI-piloting abilities changes your daily role in the workplace (e.g., shifting you away from tedious data entry so you can focus on creative planning, business development, or direct human service).
+                            </p>
+                            <div class="bg-slate-950 p-3 rounded-lg border border-slate-850">
+                                <span class="font-bold text-white block mb-1">Drafting Questions to Answer:</span>
+                                <ul class="list-disc list-inside space-y-1 text-slate-500">
+                                    <li>What clear prompting techniques (such as assigning the AI a specific professional role, or writing rules about what to include) did you learn to get a functional tool?</li>
+                                    <li>When your tool automates manual math or filing tasks, how does your day-to-day work shift? What human-centered practices can you focus on instead?</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Starters -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-3 text-xs">
+                            <span class="font-bold text-slate-400 block uppercase font-mono tracking-wide text-[10px]"><i class="fa-solid fa-arrow-pointer text-emerald-400"></i> Sentence Starters</span>
+                            <div class="space-y-2 text-indigo-300 italic font-mono leading-relaxed">
+                                <p class="border-b border-slate-900 pb-2">"By developing my AI prompting and digital design skills to construct this tool, I successfully automated the [Task] task, which required learning how to..."</p>
+                                <p class="pb-1">"This growth in my technological ability alters the relationship between tasks and practices, allowing my daily role to shift toward..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PARAGRAPH 3: IA2 Scaffold -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 md:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-slate-800/80 pb-3">
+                        <span class="text-sm font-bold text-emerald-400 uppercase font-mono tracking-tight flex items-center gap-2">
+                            Paragraph 3: Tool-Centric Workplace Environmental Shift (IA2)
+                        </span>
+                        <span class="text-xs text-slate-500 font-mono">Word Target: ~200 words</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Left Side: Instructions -->
+                        <div class="md:col-span-2 space-y-3 text-xs leading-relaxed">
+                            <span class="font-bold text-slate-300 block uppercase font-mono tracking-wide text-[10px]">What to investigate (IA2)</span>
+                            <p class="text-slate-400">
+                                Investigate how introducing your co-created tool dynamically changes the environment of a real workplace. Ground this directly in a local South Australian context. Explain how a local Adelaide business in your field (like an Adelaide gym, a local builder, or an independent Adelaide cafe) would adapt their physical layout, customer culture, and team dynamic when integrating this technology.
+                            </p>
+                            <div class="bg-slate-950 p-3 rounded-lg border border-slate-850">
+                                <span class="font-bold text-white block mb-1">Drafting Questions to Answer:</span>
+                                <ul class="list-disc list-inside space-y-1 text-slate-500">
+                                    <li>How does replacing clunky folders or desktop computers with mobile-friendly, cloud-based tools change the physical design of the workspace (e.g., from paper-heavy to mobile-centric)?</li>
+                                    <li>How does customer or client culture shift when they see you using customized interactive software on the job floor instead of manual files?</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Starters -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-3 text-xs">
+                            <span class="font-bold text-slate-400 block uppercase font-mono tracking-wide text-[10px]"><i class="fa-solid fa-arrow-pointer text-emerald-400"></i> Sentence Starters</span>
+                            <div class="space-y-2 text-indigo-300 italic font-mono leading-relaxed">
+                                <p class="border-b border-slate-900 pb-2">"Introducing this co-created tool dynamically alters the workplace environment of a local Adelaide business like [Business Name] by..."</p>
+                                <p class="pb-1">"While traditional spaces rely on manual clipboard filing, this digital integration transforms client interactions, shifting the team culture toward..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Scaffold Template Box -->
+            <div class="pt-2 flex justify-center">
+                <button onclick="copyOptionCReflectionTemplate()" class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition-all duration-300 flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-copy"></i> Copy Option C Paragraph Drafting Template
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Tracker Section -->
+        <section class="bg-slate-950 rounded-2xl border border-slate-800 p-6 md:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-emerald-400"></i> Interactive Option C Milestones
+                    </h3>
+                    <p class="text-xs text-slate-500">Keep track of your workflow as you construct your tool and refine your reflection paper.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-mono text-slate-500 uppercase tracking-widest">Progress Status:</span>
+                    <span id="tracker-indicator" class="text-slate-400 font-mono text-xs font-bold bg-slate-900 border border-slate-800 px-3 py-1 rounded-md">0%</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                <!-- Part A Build Milestones -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-850 space-y-3">
+                    <span class="font-mono text-[10px] text-emerald-400 uppercase tracking-widest block font-bold border-b border-slate-800 pb-1.5">Part A: Gemini Construction</span>
+                    <label class="flex items-center gap-3 cursor-pointer text-slate-300 hover:text-white transition-all">
+                        <input type="checkbox" onchange="updateTracker()" class="h-4 w-4 rounded border-slate-700 bg-slate-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <span>Select Industry context &amp; define manual bottleneck</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer text-slate-300 hover:text-white transition-all">
+                        <input type="checkbox" onchange="updateTracker()" class="h-4 w-4 rounded border-slate-700 bg-slate-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <span>Generate initial tool prompt and paste into Gemini</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer text-slate-300 hover:text-white transition-all">
+                        <input type="checkbox" onchange="updateTracker()" class="h-4 w-4 rounded border-slate-700 bg-slate-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <span>Refine layout and design through Gemini Canvas prompts</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer text-slate-300 hover:text-white transition-all">
+                        <input type="checkbox" onchange="updateTracker()" class="h-4 w-4 rounded border-slate-700 bg-slate-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <span>Export file as html, double-click to verify functions</span>
+                    </label>
+                </div>
+
+                <!-- Part B Reflection Milestones -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-850 space-y-3">
+                    <span class="font-mono text-[10px] text-indigo-400 uppercase tracking-widest block font-bold border-b border-slate-800 pb-1.5">Part B: Reflection Drafting</span>
+                    <label class="flex items-center gap-3 cursor-pointer text-slate-300 hover:text-white transition-all">
+                        <input type="checkbox" onchange="updateTracker()" class="h-4 w-4 rounded border-slate-700 bg-slate-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <span>Draft Paragraph 1: Explaining industry concepts and bottleneck (KU2)</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer text-slate-300 hover:text-white transition-all">
+                        <input type="checkbox" onchange="updateTracker()" class="h-4 w-4 rounded border-slate-700 bg-slate-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <span>Draft Paragraph 2: Analyzing AI prompting/logic development (IA1)</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer text-slate-300 hover:text-white transition-all">
+                        <input type="checkbox" onchange="updateTracker()" class="h-4 w-4 rounded border-slate-700 bg-slate-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <span>Draft Paragraph 3: Investigating SA local workspace changes (IA2)</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer text-slate-300 hover:text-white transition-all">
+                        <input type="checkbox" onchange="updateTracker()" class="h-4 w-4 rounded border-slate-700 bg-slate-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+                        <span>Confirm total written reflection falls within 500-600 limits</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Vanilla Javascript Logic for Co-Pilot Interaction -->
+    <script>
+        // Data arrays for Ideation Suggestions
+        const ideationData = {
+            fitness: [
+                {
+                    title: "Client Macro & Progressive Overload Planner",
+                    type: "HTML Page with JavaScript Calculations",
+                    bottleneck: "Drains hours calculating customized calorie formulas, carb ratios, and progress percentages manually.",
+                    instruction: "Tweak calculations in real-time on the gym floor using interactive client goal selection variables."
+                },
+                {
+                    title: "Interactive Strength Pathway Guide",
+                    type: "Visual Dashboard Widget",
+                    bottleneck: "Filing and updating physical cardboard tracking sheets in desk folders.",
+                    instruction: "Guides client tracking, visualizes barbell targets, and provides Rest-Timer warnings."
+                },
+                {
+                    title: "Workout Variable Estimator",
+                    type: "Responsive Form App",
+                    bottleneck: "Hand-writing personalized client intensity targets (RPE scales) each session.",
+                    instruction: "Instantly outputs customizable intensity splits based on client daily fatigue factors."
+                }
+            ],
+            trades: [
+                {
+                    title: "Carpentry Timber & Material Volume Estimator",
+                    type: "Digital Excel Sheet Calculator / HTML Page",
+                    bottleneck: "Manually measuring wood lengths and estimating wastage buffers, causing math errors and delays.",
+                    instruction: "Input room perimeter dimensions, wastage allowances, and wood sizes for instant ordering lists."
+                },
+                {
+                    title: "Live Subcontractor Quote Dashboard",
+                    type: "Interactive Client Layout Tool",
+                    bottleneck: "Fumbling with notebooks on site to draft quotes for client handovers.",
+                    instruction: "Allows tradesmen to select labor costs and material components, rendering a sleek receipt design."
+                },
+                {
+                    title: "Site Safety Protocol Checklist",
+                    type: "Mobile-optimized Web Checklist",
+                    bottleneck: "Filing out paper-heavy compliance sheets at the start of each shifting day.",
+                    instruction: "An interactive list generating an exportable audit text string for quick messaging."
+                }
+            ],
+            hospitality: [
+                {
+                    title: "Interactive Barista Training Simulator",
+                    type: "Step-by-step Interactive Flowchart",
+                    bottleneck: "Time lost repeating basic drink steps to young, inexperienced cafe staff.",
+                    instruction: "Interactive guide where staff select options to test coffee combinations and temperature rules."
+                },
+                {
+                    title: "Dynamic Table and Roster Organizer",
+                    type: "HTML Seating Matrix Layout",
+                    bottleneck: "Drawing seating arrangements by hand to manage holiday peak times.",
+                    instruction: "Simulates digital layouts allowing staff to drag tables and calculate average customer volumes."
+                },
+                {
+                    title: "Cafe Waste and Inventory Tracker",
+                    type: "Digital Stock Calculator",
+                    bottleneck: "Filing bulk stock lists manually to identify waste sources.",
+                    instruction: "Computes daily wastage percentages and identifies ingredients that need prompt reduction."
+                }
+            ],
+            creative: [
+                {
+                    title: "Visual Brand Blueprint Generator",
+                    type: "Color and Palette Board Designer",
+                    bottleneck: "Explaining core layout ideas or font concepts to clients without mockup assets.",
+                    instruction: "Select brand characteristics (classic, vibrant) to instantly display corresponding visual options."
+                },
+                {
+                    title: "Interactive Client Project Blueprint",
+                    type: "Gantt-style Web Checklist",
+                    bottleneck: "Constantly emailing milestones or tracking revisions for freelance design projects.",
+                    instruction: "Tracks layout drafts, feedback windows, and displays a dynamic project status bar."
+                },
+                {
+                    title: "Ad Copy Brainstorming Organizer",
+                    type: "Sleek Idea Grid System",
+                    bottleneck: "Draining hours trying to come up with variety draft angles for marketing campaigns.",
+                    instruction: "Select promotional themes to instantly structure content templates across digital platforms."
+                }
+            ],
+            office: [
+                {
+                    title: "Administrative Meeting Summary Copilot",
+                    type: "Structured Script / Text Formatting Assistant",
+                    bottleneck: "Converting messy transcripts or notebook scrawls into concise formal minutes.",
+                    instruction: "Interactive text formatter that organizes rambling meeting briefs into neat action checklists."
+                },
+                {
+                    title: "Digital Client Roster and Scheduler",
+                    type: "Interactive Booking Matrix Page",
+                    bottleneck: "Overlapping appointment books and manually confirming client times.",
+                    instruction: "A client tracker page that visualizes schedules and flags matching dates dynamically."
+                },
+                {
+                    title: "Invoice and Bill Template Generator",
+                    type: "Clean Invoice Builder App",
+                    bottleneck: "Drafting layout forms for basic business receipts by hand.",
+                    instruction: "Fills in cost variables, sums local GST percentages, and exports a print-ready bill."
+                }
+            ]
+        };
+
+        // Initialize view with Fitness ideas
+        window.onload = function() {
+            selectIdeation('fitness');
+        };
+
+        // Tab Switching Script
+        function switchTab(targetId) {
+            const btnA = document.getElementById('btn-part-a');
+            const btnB = document.getElementById('btn-part-b');
+            const contentA = document.getElementById('content-part-a');
+            const contentB = document.getElementById('content-part-b');
+
+            // Default inactive styling
+            const inactiveClass = "px-5 py-2.5 text-xs sm:text-sm font-bold font-mono tracking-wider uppercase rounded-lg transition-all duration-250 text-slate-400 hover:text-white";
+            btnA.className = inactiveClass;
+            btnB.className = inactiveClass;
+            contentA.classList.add('hidden');
+            contentB.classList.add('hidden');
+
+            if (targetId === 'tab-part-a') {
+                btnA.className = "px-5 py-2.5 text-xs sm:text-sm font-bold font-mono tracking-wider uppercase rounded-lg transition-all duration-250 bg-emerald-600 text-white shadow-md shadow-emerald-600/10";
+                contentA.classList.remove('hidden');
+            } else if (targetId === 'tab-part-b') {
+                btnB.className = "px-5 py-2.5 text-xs sm:text-sm font-bold font-mono tracking-wider uppercase rounded-lg transition-all duration-250 bg-emerald-600 text-white shadow-md shadow-emerald-600/10";
+                contentB.classList.remove('hidden');
+            }
+        }
+
+        // Ideation Selection Script
+        function selectIdeation(industryKey) {
+            // Unset active styling for all keys
+            const keys = ['fitness', 'trades', 'hospitality', 'creative', 'office'];
+            keys.forEach(k => {
+                const btn = document.getElementById(`btn-idea-${k}`);
+                if (btn) {
+                    btn.className = "p-3 text-xs font-bold font-mono rounded-lg border text-center transition-all border-slate-800 text-slate-400 hover:border-slate-700 hover:text-white";
+                }
+            });
+
+            // Set active key style
+            const activeBtn = document.getElementById(`btn-idea-${industryKey}`);
+            if (activeBtn) {
+                activeBtn.className = "p-3 text-xs font-bold font-mono rounded-lg border text-center transition-all bg-emerald-950/20 border-emerald-500/50 text-emerald-300";
+            }
+
+            // Populate Idea Grid Box
+            const ideasBox = document.getElementById('ideas-display-box');
+            ideasBox.innerHTML = ''; // clear
+
+            const selectedIdeas = ideationData[industryKey];
+            selectedIdeas.forEach(idea => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-950/60 border border-slate-850 p-4 rounded-xl flex flex-col justify-between space-y-3";
+                card.innerHTML = `
+                    <div>
+                        <span class="px-2 py-0.5 text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 uppercase rounded">${idea.type}</span>
+                        <h4 class="text-slate-200 font-bold text-sm mt-2">${idea.title}</h4>
+                        <p class="text-slate-500 text-xs mt-1.5"><strong class="text-slate-400">The Paperwork Bottleneck:</strong> ${idea.bottleneck}</p>
+                    </div>
+                    <button onclick="applyIdeaToPromptBuilder('${industryKey}', '${idea.title}', '${idea.bottleneck}')" class="w-full py-2 bg-slate-900 hover:bg-emerald-600 hover:text-white text-emerald-400 text-xs font-bold rounded-lg font-mono transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Build this Tool
+                    </button>
+                `;
+                ideasBox.appendChild(card);
+            });
+        }
+
+        // Apply selected Idea directly to the Input Builder
+        function applyIdeaToPromptBuilder(industryLabel, toolName, bottleneckDesc) {
+            let properIndustry = "Fitness Coaching & Personal Training";
+            if (industryLabel === 'trades') properIndustry = "Trades & Construction Services";
+            if (industryLabel === 'hospitality') properIndustry = "Hospitality & Cafe Management";
+            if (industryLabel === 'creative') properIndustry = "Creative Design & Marketing";
+            if (industryLabel === 'office') properIndustry = "Office Administration & Business Ops";
+
+            document.getElementById('input-prompt-industry').value = properIndustry;
+            document.getElementById('input-prompt-tool').value = `An interactive, visual HTML ${toolName}`;
+            document.getElementById('input-prompt-bottleneck').value = bottleneckDesc;
+
+            generateCustomPrompt();
+            showToastNotification("Form values updated! Custom Gemini prompt generated below.");
+            
+            // Scroll down to the prompt builder smoothly
+            document.getElementById('input-prompt-industry').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Generate Custom Prompt based on Input Values
+        function generateCustomPrompt() {
+            const industry = document.getElementById('input-prompt-industry').value;
+            const tool = document.getElementById('input-prompt-tool').value;
+            const bottleneck = document.getElementById('input-prompt-bottleneck').value;
+
+            const textOutput = `Please act as an expert coding assistant. I am a student in a Year 12 SACE Workplace Practices class. For my assessment portfolio, I need to co-create a functional, highly visual digital tool to solve a real task bottleneck in my chosen field.
+
+Industry Context: ${industry}
+Tool to Construct: ${tool}
+The administrative bottleneck being solved: ${bottleneck}
+
+Please generate a single, complete, fully-coded, self-contained HTML file. Include all styling using standard CSS (either in a style tag or with Tailwind CSS CDN calls) and interactive features using clean JavaScript so it is immediately playable in a web browser. Ensure the tool is responsive, beautiful, has a professional dark theme, and features visual elements representing this industry. Avoid any placeholder logic; all features must work.`;
+
+            document.getElementById('prompt-output-text').textContent = textOutput;
+        }
+
+        // Copy generated prompt to Clipboard with fallback
+        function copyGeneratedPrompt() {
+            const textToCopy = document.getElementById('prompt-output-text').textContent;
+
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToastNotification("Gemini prompt copied successfully to clipboard!");
+                } else {
+                    showToastNotification("Failed to copy. Please copy manually.");
+                }
+            } catch (err) {
+                showToastNotification("Error copying template. Try highlighting text manually.");
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Copy Option C Reflection Drafting Template
+        function copyOptionCReflectionTemplate() {
+            const reflectionTemplate = `SACE STAGE 2 WORKPLACE PRACTICES - AT1 OPTION C REFLECTION OUTLINE (500-600 words total)
+
+PARAGRAPH 1: KU2 — Understanding and explanation of concepts and issues related to industry and work (~150 words)
+- Prompt: Define the industry context of your tool. Explain the manual task bottleneck it automates. Discuss the core reasons why modern business owners adopt tech like this.
+- Sentence Starters:
+  * "In the [Industry] sector, a critical task bottleneck is [Task], which heavily drains daily productivity because..."
+  * "Businesses are actively adopting automated solutions like [Tool] to address this issue, driven by operational needs for..."
+
+PARAGRAPH 2: IA1 — Analysis of the relationships between work-related issues, tasks, and/or practices in the workplace (~200 words)
+- Prompt: Analyze your own development of AI skills (such as writing clear, detailed guidelines for the AI, testing and adjusting your prompts, and finding and fixing mistakes in the tool's output) during this build. Explain how learning these skills changes your daily workplace role from doing repetitive tasks to managing digital tools and human-centered practices.
+- Sentence Starters:
+  * "By developing my AI prompting and digital design skills to construct this tool, I successfully automated [Task], which required learning how to..."
+  * "This growth in my technological ability alters the relationship between tasks and practices, allowing my daily role to shift toward..."
+
+PARAGRAPH 3: IA2 — Investigation of the dynamic nature of work-related and workplace issues, tasks, cultures, and/or environments locally, nationally, and/or globally (~200 words)
+- Prompt: Investigate how introducing your co-created tool dynamically alters a physical work environment and customer culture. Ground this locally by explaining how a local South Australian business in your field (e.g., an Adelaide gym, trade builder, or cafe) would adapt.
+- Sentence Starters:
+  * "Introducing this co-created tool dynamically alters the workplace environment of a local Adelaide business like [Business Name] by..."
+  * "While traditional spaces rely on manual clipboard filing, this digital integration transforms client interactions, shifting the team culture toward..."`;
+
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = reflectionTemplate;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToastNotification("Reflection drafting template copied successfully!");
+                } else {
+                    showToastNotification("Failed to copy. Please copy manually.");
+                }
+            } catch (err) {
+                showToastNotification("Error copying template.");
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Interactive Progress Tracker update
+        function updateTracker() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const progressPercent = Math.round((checked / checkboxes.length) * 100);
+            
+            const indicator = document.getElementById('tracker-indicator');
+            indicator.textContent = `${progressPercent}%`;
+
+            if (progressPercent === 100) {
+                indicator.className = "text-emerald-400 font-bold font-mono flex items-center gap-1 bg-slate-900 border border-slate-800 px-3 py-1 rounded-md";
+                indicator.innerHTML = '<i class="fa-solid fa-trophy"></i> Ready to Submit!';
+            } else if (progressPercent > 50) {
+                indicator.className = "text-emerald-400 font-bold font-mono bg-slate-900 border border-slate-800 px-3 py-1 rounded-md";
+            } else {
+                indicator.className = "text-slate-400 font-mono bg-slate-900 border border-slate-800 px-3 py-1 rounded-md";
+            }
+        }
+
+        // Custom notification toast element (Replaces alert() completely)
+        function showToastNotification(message) {
+            const toast = document.createElement("div");
+            toast.className = "fixed bottom-5 right-5 z-50 bg-slate-900 border border-emerald-500 text-white font-semibold text-xs py-3 px-5 rounded-xl shadow-xl shadow-emerald-500/10 flex items-center gap-2 animate-bounce";
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> ${message}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('animate-bounce');
+                toast.classList.add('opacity-0', 'transition-all', 'duration-500');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        document.body.removeChild(toast);
+                    }
+                }, 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
